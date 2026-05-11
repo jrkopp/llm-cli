@@ -1,0 +1,3 @@
+# Stateless context injection over provider-native conversation threading
+
+Each CLI invocation starts a fresh provider conversation and injects the full history file as context, rather than persisting provider-specific conversation IDs (e.g., Bing's `conversationId`) between invocations. This keeps the conversation model provider-agnostic: the history file is the source of truth for context, not server-side state. The trade-off is that accumulated history is resent every turn, which increases token usage and latency as conversations grow — accepted in exchange for being able to add future providers (Gemini, HuggingFace, etc.) without changing the conversation model.

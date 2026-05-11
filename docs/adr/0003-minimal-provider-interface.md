@@ -1,0 +1,3 @@
+# Minimal provider interface designed in from v1
+
+A provider interface is defined in v1 even though only Bing ships initially. The interface is thin: each provider receives a pre-assembled messages array from the CLI core and returns an async iterator of response tokens. Context assembly (system prompt + history serialization + new prompt) lives in the CLI core and is provider-agnostic. The alternative — a single Bing-specific implementation with no abstraction — was rejected because the command is named `llm` and multi-provider support is an explicit near-term goal; retrofitting an interface later would require touching both core logic and the Bing implementation simultaneously.

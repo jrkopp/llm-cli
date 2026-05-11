@@ -1,0 +1,3 @@
+# JSON array cookie format (Cookie Editor style) only in v1
+
+The Bing cookie file must be a JSON array exported by the "Cookie Editor" browser extension (format: `[{"name":"_U","value":"...","domain":".bing.com",...}]`). Netscape format (curl/wget) and Chrome DevTools format are not supported in v1. Multiple formats were rejected because auto-detecting format adds parsing complexity, the JSON array format is the most common format used in existing Bing CLI tools (e.g., EdgeGPT), and it is trivially parseable in Node.js. A future version may add format detection or accept other formats if users request it.
